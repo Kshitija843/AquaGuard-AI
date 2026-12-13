@@ -16,7 +16,7 @@ An educational AI-powered water-quality risk screening and community reporting p
 
 This repository includes a `render.yaml` deployment blueprint. To create a hosted demo, open the Render deployment page below, sign in to Render, connect your GitHub account if asked, and approve deployment of this repository:
 
-[Deploy AquaGuard AI on Render](https://render.com/deploy?repo=https://github.com/Kshitija843/AquaGuard-AI)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Kshitija843/AquaGuard-AI)
 
 After deployment, Render will provide the public application URL. The free service may take a little time to start after inactivity. This prototype writes reports to local storage; hosted free instances may not retain those records across restarts, so do not enter private or sensitive information.
 

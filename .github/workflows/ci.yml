@@ -1,0 +1,48 @@
+name: AquaGuard AI checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Compile Python files
+        run: python -m compileall -q app run.py
+      - name: Smoke-test model and API routes
+        run: |
+          python - <<'PY'
+          from fastapi.testclient import TestClient
+          from app.main import app
+          from app.model import predict
+
+          client = TestClient(app)
+          health = client.get("/api/health")
+          assert health.status_code == 200
+          assert health.json()["status"] == "ok"
+
+          home = client.get("/")
+          assert home.status_code == 200
+          assert "AquaGuard" in home.text
+
+          result = predict({
+              "ph": 7.2, "turbidity": 2, "tds": 250,
+              "chlorine": 0.5, "temperature": 24, "coliform": 0
+          })
+          assert result["risk"] in {"Low", "High"}
+          assert 0 <= result["probability"] <= 100
+          print("AquaGuard AI smoke checks passed.")
+          PY

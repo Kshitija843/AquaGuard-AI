@@ -12,6 +12,14 @@ An educational AI-powered water-quality risk screening and community reporting p
 
 > **Important limitation:** This is a classroom prototype, not a certified water-testing device. Training data are synthetic and thresholds are illustrative. The model cannot establish that water is safe or unsafe. Do not use it for drinking-water decisions; use an accredited laboratory and local public-health guidance. Reports are stored locally and are not sent to authorities.
 
+## Deploy online (Render)
+
+This repository includes a `render.yaml` deployment blueprint. To create a hosted demo, open the Render deployment page below, sign in to Render, connect your GitHub account if asked, and approve deployment of this repository:
+
+[Deploy AquaGuard AI on Render](https://render.com/deploy?repo=https://github.com/Kshitija843/AquaGuard-AI)
+
+After deployment, Render will provide the public application URL. The free service may take a little time to start after inactivity. This prototype writes reports to local storage; hosted free instances may not retain those records across restarts, so do not enter private or sensitive information.
+
 ## Run locally
 Requires Python 3.10+.
 
